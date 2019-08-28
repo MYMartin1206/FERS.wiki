@@ -17,7 +17,7 @@ sudo ln -sf libhdf5_serial.so libhdf5.so
 sudo ln -sf libhdf5_serial_hl.so libhdf5_hl.so
 ```
 
-**Note:** Previous versions of FERS ran into a compile error due to updates to the HDF5 library. The latter two lines are therefore necessary so as to avoid these complications, and they should allow FERS to be compiled without issue on any installation of Linux. This was specifically tested on the latest versions of Ubuntu and Debian, namely Ubuntu 18.04 and Debian 10.0.
+**Note:** Previous versions of FERS ran into a compile error due to updates to the HDF5 library. The latter two lines are therefore necessary so as to avoid these complications, and they should allow FERS to be compiled without issue on any installation of Linux. This was specifically tested on the latest versions of Ubuntu and Debian, namely Ubuntu 18.04 and Debian 10.0 (recommended).
 
 ## Installing FERS
 
