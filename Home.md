@@ -1,12 +1,8 @@
 ## Introduction
 
-FERS is the Flexible, Extensible Radar and Sonar Simulator. It aims to simulate the behaviour of next generation radar and sonar systems. FERS has been under active development since March 2006, and is neither feature complete nor fully tested.
+FERS is the Flexible, Extensible Radar and Sonar Simulator. It aims to simulate the behaviour of next generation radar and sonar systems. FERS has been under active development since March 2006, and is neither feature complete nor fully tested. FERS works by taking an XML description of a scene, with one or more transmitters, one or more receivers and zero or more targets; FERS then generates the waveform that the receivers will see.
 
-## Using the FERS Software
-
-FERS takes an XML description of a scene, with one or more transmitters, one or more receivers and zero or more targets. Using the parameters (such as sample rate, carrier frequency, etc) defined in the XML script, FERS generates the waveform that the receivers will see.
-
-FERS works with any arbitrary number of receivers and transmitters (monostatic and multistatic), works with continuous wave and pulsed radar systems, and can simulate a radar using any pulse shape. The simulator currently simulates the amplitude, phase, Doppler and noise effects of a radar system. Simulation of other channel effects (such as multipath, fading, scattering, etc) is currently being considered.
+FERS works with any arbitrary number of receivers and transmitters (monostatic and multistatic), works with continuous-wave and pulsed radar systems, and can simulate a radar using any pulse shape. The simulator currently simulates the amplitude, phase, Doppler and noise effects of a radar system. Simulation of other channel effects (such as multipath, fading, scattering, etc) is currently being considered.
 
 ## Features
 
