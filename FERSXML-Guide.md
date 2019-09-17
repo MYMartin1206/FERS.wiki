@@ -99,7 +99,7 @@ A transmitter is added into the simulation as follows:
 Standalone receivers are added into the simulation as follows:
 
 ```bash
-<receiver name=receiver_name antenna=antenna_name timing=clock_name nodirect="(bool)" nopropagationloss="(bool)">
+<receiver name=receiver_name type=trans_type antenna=antenna_name timing=clock_name nodirect="(bool)" nopropagationloss="(bool)">
   <window_skip>skip_time</window_skip>
   <window_length>receive_window_length</window_length>
   <prf>pulse_repetition_freq</prf>
@@ -134,7 +134,7 @@ Targets are added into the simulation as follows:
 </target>
 ```
 
-The supported ```rcs_type``` is currently only "isotropic", while ```model_type``` can be set to either "constant", "chisquare", or "gamma". If either of the latter two models is used, specify the desired standard deviation as a child node of "model" with handle "k". Also note that ```rcs_type``` must be greater than zero.
+The supported ```rcs_type``` is currently only "isotropic", while ```model_type``` can be set to either "constant", "chisquare", or "gamma". If either of the latter two models is used, specify the desired standard deviation as a child node of "model" with handle "k". Also note that ```rcs_value``` must be greater than zero.
 
 ## Platforms
 
