@@ -148,26 +148,26 @@ This will produce an HDF5 file containing the return received by the simulated r
 The output HDF5 file can be read into MATLAB by defining the following function and saving it as ```loadfersHDF5.m```:
 
 ```bash
-function [I Q scale] = loadfersHDF5(name)  
- hinfo = hdf5info(name);  
- count = round(size(hinfo.GroupHierarchy.Datasets,2)/2);  
- numelements = hinfo.GroupHierarchy.Datasets(1).Dims;  
- I = zeros(numelements*count,1);  
- Q = zeros(numelements*count,1);  
- scale = hinfo.GroupHierarchy.Datasets(1).Attributes(3).Value;  
- for k = 1:count  
-  Itemp = hdf5read(hinfo.GroupHierarchy.Datasets(2*k-1));  
-  Qtemp = hdf5read(hinfo.GroupHierarchy.Datasets(2*k));  
-  I(1+(k-1)*numelements:k*numelements,1) = Itemp;  
-  Q(1+(k-1)*numelements:k*numelements,1) = Qtemp;  
- end
-end
+function [I,Q,scale] = loadfersHDF5(name)  
+    hinfo = hdf5info(name);  
+    count = round(size(hinfo.GroupHierarchy.Datasets,2)/2);  
+    numelements = hinfo.GroupHierarchy.Datasets(1).Dims;  
+    I = zeros(numelements*count,1);  
+    Q = zeros(numelements*count,1);  
+    scale = hinfo.GroupHierarchy.Datasets(1).Attributes(3).Value;  
+    for k = 1:count  
+        Itemp = hdf5read(hinfo.GroupHierarchy.Datasets(2*k-1));  
+        Qtemp = hdf5read(hinfo.GroupHierarchy.Datasets(2*k));  
+        I(1+(k-1)*numelements:k*numelements,1) = Itemp;  
+        Q(1+(k-1)*numelements:k*numelements,1) = Qtemp;  
+    end  
+end 
 ```
 
 The following script can then be run in MATLAB:
 
 ```bash
-[Iin Qin scale] = loadfersHDF5('Monostat.h5');  
+[Iin, Qin, scale] = loadfersHDF5('Monostat.h5');  
 I_Q_scaled = (Iin + j*Qin)*scale
 ```
 
